@@ -1,0 +1,15 @@
+[Unit]
+Description=Switch MacBookPro6,2 to Intel GPU
+DefaultDependencies=no
+Before=display-manager.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '\
+echo 0000:01:00.1 > /sys/bus/pci/drivers/snd_hda_intel/unbind && \
+echo DIGD > /sys/kernel/debug/vgaswitcheroo/switch && \
+echo OFF > /sys/kernel/debug/vgaswitcheroo/switch'
+
+[Install]
+WantedBy=graphical.target
